@@ -27,7 +27,7 @@ function ShoppingListItem({ item, onChange, onRemove }) {
       <input
         type="text"
         className="price"
-        value={item.price || ""}
+        value={Number(item.price).toFixed(2) || ""}
         onChange={(e) => onChange(item.id, "price", e.target.value)}
       />
       <input
