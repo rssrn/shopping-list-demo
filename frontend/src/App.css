@@ -137,6 +137,23 @@ h1 {
   align-items: center;
 }
 
+.success-message {
+  height: 1.5em;
+  margin: 10px 0;
+}
+
+.success-message:not(:empty) {
+  color: #00bb00;
+  font-size: 1.2em;
+  padding: 4px;
+  border: 1px solid #00bb00;
+  border-radius: 1px;
+  background-color: #e5ffe5;
+  white-space: pre-wrap;
+  display: flex;
+  align-items: center;
+}
+
 /* Make rows visually draggable */
 #shopping-list ul li,
 #shopping-list ul li > div {

@@ -21,6 +21,7 @@ import { CSS } from "@dnd-kit/utilities";
 function ShoppingList() {
   const [items, setItems] = useState([]);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
   const [totalPrice, setTotalPrice] = useState(0);
 
   // Fetch items from the Spring API
@@ -109,6 +110,7 @@ function ShoppingList() {
       })
       .then((data) => {
         setItems(data.items); // refresh with saved data
+        setSuccess("Saved OK");
       })
       .catch((error) => {
         console.error("Error saving shopping list:", error);
@@ -178,6 +180,7 @@ function ShoppingList() {
   return (
     <div id="shopping-list">
       <div className="error-message">{error || ""}</div>
+      <div className="success-message">{success || ""}</div>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
