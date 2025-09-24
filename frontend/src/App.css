@@ -201,3 +201,35 @@ h1 {
   color: red;
   font-weight: bold;
 }
+
+/* Filter Component Container */
+#filter-component {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Filter label */
+#filter-component span {
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* Filter text input */
+#filter-component input[type="text"] {
+  flex: 1;
+  max-width: 250px;
+  padding: 6px 10px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}

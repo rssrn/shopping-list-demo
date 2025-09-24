@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 
 import ShoppingListItem from './ShoppingListItem.js';
-import ShoppingListTotals from './ShoppingListTotals';
+import ShoppingListTotals from './ShoppingListTotals.js';
+import ShoppingListFilter from './ShoppingListFilter.js';
 
 import {
   DndContext,
@@ -20,8 +21,10 @@ import { CSS } from "@dnd-kit/utilities";
 
 function ShoppingList() {
   const [items, setItems] = useState([]);
+  const [rawItems, setRawItems] = useState([]);
   const [error, setError] = useState(null);
   const [totalPrice, setTotalPrice] = useState(0);
+  const [filter, setFilter] = useState(null);
 
   // Fetch items from the Spring API
   useEffect(() => {
@@ -31,6 +34,7 @@ function ShoppingList() {
         return response.json();
       })
       .then((data) => {
+        setRawItems(data.items);
         setItems(data.items);
         updateTotalPrice(data.items);
       })
@@ -40,12 +44,21 @@ function ShoppingList() {
       });
   }, []);
 
+  useEffect(() => {
+    if (!filter || filter.trim() === "") {
+      setItems(rawItems);
+    } else {
+      const filteredItems = rawItems.filter(item => item.description.toLowerCase().includes(filter.toLowerCase()));
+      setItems(filteredItems);
+    }
+  }, [filter, rawItems]);
+
 
  const handleChange = (id, fieldname, value) => {
-    const updated = items.map((item) =>
+    const updated = rawItems.map((item) =>
       item.id === id ? { ...item, [fieldname]: value } : item
     );
-    setItems(updated);
+    setRawItems(updated);
 
     if (fieldname === "price") {
       // validation
@@ -81,7 +94,7 @@ function ShoppingList() {
       .then((response) => {
         if (response.ok) {
             const updatedItems = items.filter(item => item.id !== id)
-            setItems(updatedItems);
+            setRawItems(updatedItems);
             updateTotalPrice(updatedItems);
           } else {
             throw new Error("Failed to delete");
@@ -108,7 +121,7 @@ function ShoppingList() {
         return response.json();
       })
       .then((data) => {
-        setItems(data.items); // refresh with saved data
+        setRawItems(data.items); // refresh with saved data
       })
       .catch((error) => {
         console.error("Error saving shopping list:", error);
@@ -131,7 +144,7 @@ function ShoppingList() {
           return response.json();
         })
         .then((data) => {
-          setItems(data.items); // refresh with saved data
+          setRawItems(data.items); // refresh with saved data
         })
         .catch((error) => {
           console.error("Error adding shopping list item:", error);
@@ -178,6 +191,9 @@ function ShoppingList() {
   return (
     <div id="shopping-list">
       <div className="error-message">{error || ""}</div>
+
+      <ShoppingListFilter setFilter={setFilter} filter={filter}/>
+
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
